@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture Explorer 360</title>
+
+<style>
+:root{
+    --bg-dark:#050505;
+    --neon-blue:#00ffff;
+    --neon-purple:#bb00ff;
+    --gold:#ffd700;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:Arial, sans-serif;
+    background:var(--bg-dark);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+header{
+    padding:20px;
+    font-size:1.8em;
+    font-weight:bold;
+    color:var(--gold);
+}
+
+.planet{
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    margin:20px auto;
+    background:radial-gradient(circle at 30% 30%, #00ffff, #001a33);
+    animation:rotate 20s linear infinite;
+    box-shadow:0 0 40px #00ffff;
+}
+
+@keyframes rotate{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+}
+
+select,button{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    font-size:1em;
+}
+
+button{
+    background:var(--neon-blue);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:var(--neon-purple);
+    color:white;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.level{
+    margin-top:10px;
+    font-weight:bold;
+    color:var(--gold);
+}
+
+</style>
+</head>
+<body>
+
+<header>🌍 Culture Explorer 360</header>
+
+<div class="planet"></div>
+
+<div class="container">
+
+<h2>Explorar País</h2>
+
+<select id="countrySelect">
+<option value="">Escolha um país</option>
+<option value="angola">Angola</option>
+<option value="japao">Japão</option>
+<option value="brasil">Brasil</option>
+<option value="franca">França</option>
+<option value="india">Índia</option>
+</select>
+
+<button onclick="exploreCountry()">Explorar</button>
+
+<div id="countryInfo" class="card"></div>
+
+<h2>Quiz Cultural</h2>
+
+<button onclick="startQuiz()">Responder Pergunta</button>
+
+<div id="quizBox" class="card"></div>
+
+<div class="level" id="levelStatus">Nível: Explorador Iniciante (0 pontos)</div>
+
+</div>
+
+<script>
+
+let points = 0;
+
+function exploreCountry(){
+    let country = document.getElementById("countrySelect").value;
+    let box = document.getElementById("countryInfo");
+
+    if(country === ""){
+        alert("Escolha um país");
+        return;
+    }
+
+    let info = "";
+
+    if(country === "angola"){
+        info = "Capital: Luanda<br>Culinária: Muamba<br>Música: Semba<br>Independência: 1975";
+    }
+    else if(country === "japao"){
+        info = "Capital: Tóquio<br>Culinária: Sushi<br>Arte: Anime<br>Tecnologia avançada";
+    }
+    else if(country === "brasil"){
+        info = "Capital: Brasília<br>Culinária: Feijoada<br>Música: Samba<br>Carnaval mundialmente famoso";
+    }
+    else if(country === "franca"){
+        info = "Capital: Paris<br>Culinária: Croissant<br>Arte: Louvre<br>Moda internacional";
+    }
+    else if(country === "india"){
+        info = "Capital: Nova Délhi<br>Culinária: Curry<br>Religião diversa<br>Bollywood";
+    }
+
+    box.innerHTML = info;
+    addPoints(10);
+}
+
+function startQuiz(){
+    let quiz = document.getElementById("quizBox");
+    let random = Math.floor(Math.random()*3);
+
+    if(random === 0){
+        quiz.innerHTML = "Qual país é famoso pelo sushi?<br><button onclick='correct()'>Japão</button><button onclick='wrong()'>Brasil</button>";
+    }
+    else if(random === 1){
+        quiz.innerHTML = "Qual país tem o Carnaval mais famoso?<br><button onclick='correct()'>Brasil</button><button onclick='wrong()'>França</button>";
+    }
+    else{
+        quiz.innerHTML = "Onde fica o Louvre?<br><button onclick='correct()'>França</button><button onclick='wrong()'>Índia</button>";
+    }
+}
+
+function correct(){
+    addPoints(20);
+    document.getElementById("quizBox").innerHTML = "Resposta correta! +20 pontos";
+}
+
+function wrong(){
+    document.getElementById("quizBox").innerHTML = "Resposta errada!";
+}
+
+function addPoints(p){
+    points += p;
+    let level = "Explorador Iniciante";
+
+    if(points >= 100){
+        level = "Mestre Global";
+    }
+    else if(points >= 50){
+        level = "Explorador Avançado";
+    }
+
+    document.getElementById("levelStatus").innerHTML = "Nível: " + level + " (" + points + " pontos)";
+}
+
+</script>
+
+</body>
+</html>
